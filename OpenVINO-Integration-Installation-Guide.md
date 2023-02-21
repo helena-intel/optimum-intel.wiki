@@ -1,6 +1,6 @@
 The easiest way to install the OpenVINO integration into Hugging Face Optimum is: `pip install optimum[openvino, nncf]`. This installs all the required dependencies, like Transformers, PyTorch, OpenVINO and ONNX, and also includes [NNCF](https://github.com/openvinotoolkit/nncf), Intel's Neural Network Compression Framework, which optimizes and compresses models for even faster inference with OpenVINO. Following this installation guide is only necessary if you run into issues with the simple `pip install` command. 
 
-NNCF is only required to compress models yourself. If you want to do inference on FP32 models, or on INT8 models that have already been compressed, you can change `[openvino, nncf]` in the commands below to just [openvino].
+NNCF is only required to compress models yourself. If you want to do inference on FP32 models, or on INT8 models that have already been compressed, you can change `[openvino, nncf]` in the commands below to just `[openvino]`.
 
 ## System requirements
 
@@ -35,17 +35,15 @@ pip install optimum[openvino, nncf]
 
 ## Source install in virtual environment
 
-The Optimum integration is under active development and you may sometimes want to install the latest version from source. The easiest way to do that, is to create a virtual environment as described above, but replace the last line with the command given below.
-If you installed the Optimum integration before and already activated the virtual environment, you can also use this command to upgrade your existing installation to the newest version.
+The Optimum integration is under active development and you may sometimes want to install the latest version from source. The easiest way to do that, is to create a virtual environment as described above, but replace the last line with the command given below. If you installed the Optimum integration before and already activated the virtual environment, you can also use this command to upgrade your existing installation to the newest version.
 
 ```
 python -m pip install --upgrade "git+https://github.com/huggingface/optimum-intel.git#egg=optimum-intel[openvino, nncf]"
 ```
 
-
 ## Using a different PyTorch version
 
-Optimum has PyTorch as a dependency, and `pip install optimum` installs the latest version of PyTorch. This version includes CUDA software. If you only work on CPU or Intel integrated GPU, you can install the CPU version of PyTorch instead. Installing this before optimum will reduce download time and size on disk. Run the following command before installing `optimum[openvino, nncf]` in the instructions above. Pip will notice that PyTorch is already installed, and will not install the CUDA-enabled version. You can also use this to install an older PyTorch version, following instructions on https://pytorch.org/get-started/locally/
+Optimum has PyTorch as a dependency, and installs the latest version of PyTorch by default, which includes CUDA software. If you only work on CPU or Intel integrated GPU, you can install the CPU version of PyTorch instead. Installing this before optimum will reduce download time and size on disk. Run the following command before installing `optimum[openvino, nncf]` in the instructions above. Pip will notice that PyTorch is already installed, and will not install the CUDA-enabled version. You can also use this to install an older PyTorch version, following instructions on https://pytorch.org/get-started/locally/
 
 ```
 pip install torch --extra-index-url https://download.pytorch.org/whl/cpu
