@@ -1,0 +1,56 @@
+The easiest way to install the OpenVINO integration into Hugging Face Optimum is: `pip install optimum[openvino, nncf]`. This installs all the required dependencies, like Transformers, PyTorch, OpenVINO and ONNX, and also includes [NNCF](https://github.com/openvinotoolkit/nncf), Intel's Neural Network Compression Framework, which optimizes and compresses models for even faster inference with OpenVINO. Following this installation guide is only necessary if you run into issues with the simple `pip install` command. 
+
+NNCF is only required to compress models yourself. If you want to do inference on FP32 models, or on INT8 models that have already been compressed, you can change `[openvino, nncf]` in the commands below to just [openvino].
+
+## System requirements
+
+The OpenVINO integration is tested with Python 3.6-3.10 on Windows 10 and Ubuntu Linux. Examples have been tested with Python 3.8 and we recommend Python 3.8 or later. 
+
+## Default install in virtual environment
+
+Sometimes issues occur because of incompatible packages in an existing environment. A new environment prevents this issue. Creating and activating a virtual environment is a slightly different process on Linux/macOS and Windows. We show the commands to create and activate an environment `optimum_env` in the current directory. Make sure to always activate the virtual environment when you want to use the Optimum integration.
+
+### Linux/macOS (including WSL on Windows)
+
+> NOTE: The quotes around ``"optimum[openvino, nccf]"`` are necessary for some shells like zsh, and harmless on others.
+
+```
+python3 -m venv optimum_env
+source optimum_env/bin/activate
+pip install --upgrade pip
+pip install "optimum[openvino, nncf]"
+```
+
+### Windows
+
+For Windows, we recommend installing Python with an installer from https://www.python.org/downloads/windows/ (search for Windows installer). Check the box to add Python to your PATH, and to install `py`. At the end of the installer, there is an option to disable the PATH length limit. It is recommended to select this. The `py` tool allows you to easily select from multiple installed Python versions. For example, replace `python` in the first line of the code block below with `py -3.8` to use Python 3.8.
+
+```
+python -m venv optimum_env
+optimum_env\Scripts\activate
+python -m pip install --upgrade pip
+pip install optimum[openvino, nncf]
+```
+
+
+## Source install in virtual environment
+
+The Optimum integration is under active development and you may sometimes want to install the latest version from source. The easiest way to do that, is to create a virtual environment as described above, but replace the last line with the command given below.
+If you installed the Optimum integration before and already activated the virtual environment, you can also use this command to upgrade your existing installation to the newest version.
+
+```
+python -m pip install --upgrade "git+https://github.com/huggingface/optimum-intel.git#egg=optimum-intel[openvino, nncf]"
+```
+
+
+## Using a different PyTorch version
+
+Optimum has PyTorch as a dependency, and `pip install optimum` installs the latest version of PyTorch. This version includes CUDA software. If you only work on CPU or Intel integrated GPU, you can install the CPU version of PyTorch instead. Installing this before optimum will reduce download time and size on disk. Run the following command before installing `optimum[openvino, nncf]` in the instructions above. Pip will notice that PyTorch is already installed, and will not install the CUDA-enabled version. You can also use this to install an older PyTorch version, following instructions on https://pytorch.org/get-started/locally/
+
+```
+pip install torch --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+## Using Jupyter Notebooks
+
+The easiest way to work with Jupyter and virtual environments, is to install Jupyter in the virtual environment. This ensures that the Jupyter installation can find all the installed packages. After following the steps in "Default install in virtual environment", install Jupyter Lab with `pip install jupyterlab` (or if you prefer the older interface: `pip install notebook`). Make sure to activate the virtual environment before starting Jupyter. If Jupyter asks for a kernel, select `Python 3` .
