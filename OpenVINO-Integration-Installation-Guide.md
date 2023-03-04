@@ -4,7 +4,7 @@ NNCF is only required to compress models yourself. If you want to do inference o
 
 ## System requirements
 
-The OpenVINO integration is tested with Python 3.6-3.10 on Windows 10 and Ubuntu Linux. Examples have been tested with Python 3.8 and we recommend Python 3.8 or later. 
+The OpenVINO integration is tested with Python 3.7-3.10 on Windows 10 and Ubuntu Linux. Examples have been tested with Python 3.8 and we recommend Python 3.8 or later. 
 
 ## Default install in virtual environment
 
@@ -38,12 +38,12 @@ pip install optimum[openvino, nncf]
 The Optimum integration is under active development and you may sometimes want to install the latest version from source. The easiest way to do that, is to create a virtual environment as described above, but replace the last line with the command given below. If you installed the Optimum integration before and already activated the virtual environment, you can also use this command to upgrade your existing installation to the newest version.
 
 ```
-python -m pip install --upgrade "git+https://github.com/huggingface/optimum-intel.git#egg=optimum-intel[openvino, nncf]"
+python -m pip install "optimum-intel[openvino, nncf]"@git+https://github.com/huggingface/optimum-intel.git
 ```
 
 ## Using a different PyTorch version
 
-Optimum has PyTorch as a dependency, and installs the latest version of PyTorch by default, which includes CUDA software. If you only work on CPU or Intel integrated GPU, you can install the CPU version of PyTorch instead. Installing this before optimum will reduce download time and size on disk. Run the following command before installing `optimum[openvino, nncf]` in the instructions above. Pip will notice that PyTorch is already installed, and will not install the CUDA-enabled version. You can also use this to install an older PyTorch version, following instructions on https://pytorch.org/get-started/locally/
+Optimum has PyTorch as a dependency, and installs the latest version of PyTorch by default, which includes CUDA software. If you only work on CPU or Intel GPU, you can install the CPU version of PyTorch instead. Installing this before optimum will reduce download time and size on disk. Run the following command before installing `optimum[openvino, nncf]` in the instructions above. Pip will notice that PyTorch is already installed, and will not install the CUDA-enabled version. You can also use this to install an older PyTorch version, following instructions on https://pytorch.org/get-started/locally/
 
 ```
 pip install torch --extra-index-url https://download.pytorch.org/whl/cpu
