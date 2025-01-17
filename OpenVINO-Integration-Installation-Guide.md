@@ -39,6 +39,8 @@ pip install optimum[openvino]
 
 The Optimum integration is under active development and you may sometimes want to install the latest version from source. The easiest way to do that, is to create a virtual environment as described above, but replace the last line with the command given below. If you installed the Optimum integration before and already activated the virtual environment, you can also use this command to upgrade your existing installation to the newest version.
 
+This command requires `git` to be installed. On Ubuntu/Debian Linux, run `apt install git`, on Windows download git from https://git-scm.com/downloads/win
+
 ```
 python -m pip install "optimum-intel[openvino]"@git+https://github.com/huggingface/optimum-intel.git
 ```
